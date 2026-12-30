@@ -1,6 +1,6 @@
 # RISC-V Processor Design Using TL-Verilog and Makerchip
 
-### Anurag Institute Chip Design Program – RISC-V
+### Chip Design Program – RISC-V
 
 ## About This Repository
 
