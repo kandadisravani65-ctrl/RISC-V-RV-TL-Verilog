@@ -1,0 +1,32 @@
+RISC-V-RV-Day-3-TL-Verilog/
+│
+├── README.md
+│
+├── RV-D3SK1-Combinational-Logic/
+│   ├── L0-Welcome/
+│   ├── L1-Introduction-to-Logic-Gates/
+│   ├── L2-Basic-Mux-Implementation/
+│   └── L3-Labs-for-Combinational-Logic/
+│
+├── RV-D3SK2-Sequential-Logic/
+│   ├── L1-Sequential-Logic-and-Counter/
+│   └── L2-Sequential-Calculator/
+│
+├── RV-D3SK3-Pipelined-Logic/
+│   ├── L1-Pipelined-Logic-and-Retiming/
+│   ├── L2-Pipeline-Advantages-and-Demo/
+│   ├── L3-Error-Conditions-in-Pipelines/
+│   └── L4-2-Cycle-Calculator/
+│
+├── RV-D3SK4-Validity/
+│   ├── L1-Introduction-to-Validity/
+│   ├── L2-Validity-and-Valid-When/
+│   ├── L3-Total-Distance/
+│   ├── L4-2-Cycle-Calculator-with-Validity/
+│   └── L5-Single-Value-Memory/
+│
+├── RV-D3SK5-Hierarchy-Bonus/
+│   ├── L1-Introduction-to-Hierarchy/
+│   └── L2-Day3-Closer/
+│
+└── screenshots/
