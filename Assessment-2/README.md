@@ -69,6 +69,7 @@ Y=(A+B+C)\ D
 
 Substituting the calculated values:
 Y=(10+4+18)\14
+
 Y=32\14
 
 Y=448
