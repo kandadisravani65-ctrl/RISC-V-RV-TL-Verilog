@@ -65,23 +65,13 @@ The last digit is 8.
 
 According to the assignment table, digits 8 and 9 are assigned the operation:
 
-\[
-Y=(A+B+C)\times D
-\]
+Y=(A+B+C)\ D
 
 Substituting the calculated values:
+Y=(10+4+18)\14
+Y=32\14
 
-\[
-Y=(10+4+18)\times14
-\]
-
-\[
-Y=32\times14
-\]
-
-\[
-\boxed{Y=448}
-\]
+Y=448
 
 **Expected Arithmetic Result: 448**
 
@@ -114,23 +104,15 @@ D = 14
 
 First, calculate the sum:
 
-\[
 Z=A+B+C
-\]
 
-\[
 Z=10+4+18=32
-\]
 
 Then calculate the final output:
 
-\[
-Y=Z\times D
-\]
+Y=Z\D
 
-\[
-Y=32\times14=448
-\]
+Y=32\14 = 448
 
 ### Pipeline Flow
 
@@ -175,46 +157,45 @@ The output must be considered valid only when:
 ```text
 valid_out = 1
 ```
+<img width="1600" height="797" alt="image" src="https://github.com/user-attachments/assets/d4fdf62f-efe8-49e4-a297-a2b3c2104802" />
 
 ## 7. TL-Verilog Source Code
 
 The following code implements the two-stage pipelined arithmetic circuit in Makerchip.
 
 ```verilog
-\m4_TLV_version 1d: tl-x.org
-\m4
-
+//use(m5-1.0)   /// uncomment to use M5 macro library.
 \SV
-m4_makerchip_module
+
+// Macro providing required top-level module definition, random
+// stimulus support, and Verilator config.
+m5_makerchip_module  // (Expanded in Nav-TLV view.)
 
 \TLV
 
-// Connect reset
+// Connect SV inputs to TLV pipesignals.
 $reset = *reset;
 
-@1
-    // Stage 1: Input operands
-    $a[7:0] = 8'd10;
-    $b[7:0] = 8'd4;
-    $c[7:0] = 8'd18;
-    $d[7:0] = 8'd14;
+// ROLLNO : 24EG104E18
 
-    // Accept input every cycle
-    $valid_in = 1'b1;
+|calc
+    @0
+        $A[7:0] = 10 * 1 + 0;
+        $B[7:0] = 4;
+        $C[7:0] = 10 * 1 + 8;
+        $D[7:0] = 1 + 0 + 4 + 1 + 8;
+        $valid_in = 1'b1;
 
-@2
-    // Stage 2: Arithmetic operation
-    $z[8:0] = $a + $b + $c;
+    @1
+        $Z[7:0] = $A + $B + $C;
+        $Y[15:0] = $Z * $D;
+        $valid_out = $valid_in;
 
-    $y[15:0] = $z * $d;
+    //...
 
-    // Valid signal propagation
-    $valid_out = $valid_in;
-
-// Simulation completion
+// Assert these to end simulation (before the cycle limit).
 *passed = *cyc_cnt > 40;
 *failed = 1'b0;
-
 \SV
 endmodule
 ```
@@ -222,6 +203,7 @@ endmodule
 ## 8. Simulation Results
 
 The TL-Verilog design was implemented and simulated using Makerchip.
+<img width="1402" height="861" alt="image" src="https://github.com/user-attachments/assets/371fae8b-821f-4ce2-8c0d-343e0b6b8bed" />
 
 The simulation is expected to produce the following values:
 
@@ -241,6 +223,7 @@ The arithmetic output is 448, and the output is meaningful when `valid_out` is h
 ## 9. Waveform Explanation
 
 The Makerchip waveform is used to observe the behaviour of the pipeline signals.
+<img width="1398" height="626" alt="image" src="https://github.com/user-attachments/assets/81e74db8-d953-435b-8377-0e90f92c2525" />
 
 The important signals to observe are:
 
@@ -270,9 +253,7 @@ Insert your Makerchip waveform screenshot here.
 
 The arithmetic operation consists of addition followed by multiplication.
 
-\[
-Y=(A+B+C)\times D
-\]
+Y=(A+B+C)\D
 
 The calculation is divided into two pipeline stages:
 
@@ -289,9 +270,7 @@ The student-ID-based pipelined arithmetic circuit was implemented using TL-Veril
 
 The assigned operation was:
 
-\[
-Y=(A+B+C)\times D
-\]
+Y=(A+B+C)\D
 
 The calculated operands were A = 10, B = 4, C = 18 and D = 14.
 
@@ -299,8 +278,6 @@ The design uses a two-stage pipeline and accepts input data every clock cycle.
 
 The expected arithmetic output is:
 
-\[
-\boxed{Y=448}
-\]
+Y = 448
 
 The project demonstrates arithmetic operations, pipeline implementation and valid-control signal propagation using TL-Verilog.
