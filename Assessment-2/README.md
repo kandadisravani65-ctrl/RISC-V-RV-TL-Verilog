@@ -224,7 +224,6 @@ The arithmetic output is 448, and the output is meaningful when `valid_out` is h
 ## 9. Waveform Explanation
 
 The Makerchip waveform is used to observe the behaviour of the pipeline signals.
-<img width="1398" height="626" alt="image" src="https://github.com/user-attachments/assets/81e74db8-d953-435b-8377-0e90f92c2525" />
 
 The important signals to observe are:
 
@@ -246,9 +245,8 @@ The important signals to observe are:
 
 ### Actual Simulation Waveform
 
-Insert your Makerchip waveform screenshot here.
+<img width="1398" height="626" alt="image" src="https://github.com/user-attachments/assets/1f36f166-3ec0-4b2f-9f4c-9114f0fcd16f" />
 
-`![Makerchip Simulation Waveform](images/assignment2_waveform.png)`
 
 ## 10. Justification of Pipeline Partitioning
 
