@@ -348,9 +348,7 @@ highest number represented by long long int is 9223372036854775807
 
 **Signed 64-bit Integer Range:**
 
-\[
--2^{63}\ \text{to}\ 2^{63}-1
-\]
+-2^{63}  {to}  2^{63}-1
 
 This exercise helped in understanding the numerical limits of signed integer representation.
 
@@ -396,7 +394,6 @@ Execute the RV32IM simulation script and observe program execution and processor
 **Observed Output:**
 ```text
 Sum of number from 1 to 2 is 3
-TRAP
 ```
 
 **Observations:**
